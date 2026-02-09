@@ -6,16 +6,23 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
-import com.keystone.featureloginimpl.LoginFeatureEntryDefinationImpl
+import com.keystone.featureloginimpl.di.loginFeatureModule
+import org.koin.core.context.startKoin
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         enableEdgeToEdge()
         super.onCreate(savedInstanceState)
-
+        startKoin {
+            modules(
+                listOf(
+                    loginFeatureModule
+                )
+            )
+        }
         setContent {
             App(
-                LoginFeatureEntryDefinationImpl()
+
             )
         }
     }
@@ -24,5 +31,5 @@ class MainActivity : ComponentActivity() {
 @Preview
 @Composable
 fun AppAndroidPreview() {
-    App(LoginFeatureEntryDefinationImpl())
+    App()
 }

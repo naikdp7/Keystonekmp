@@ -45,6 +45,9 @@ kotlin {
             implementation(libs.navigation3.ui)
             implementation(libs.navigation3.runtime)
             implementation(project(":featureLoginEntryApi"))
+            implementation(project(":designSystem"))
+            implementation(libs.koin.compose)
+            implementation(libs.koin.compose.viewmodel)
 
         }
         iosMain.dependencies {

@@ -13,16 +13,19 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation3.runtime.NavKey
 import androidx.navigation3.runtime.rememberNavBackStack
 import androidx.savedstate.serialization.SavedStateConfiguration
+import com.keystone.designsystem.DSButton
+import com.keystone.designsystem.DSText
 import com.keystone.featureloginentryapi.LoginFeatureEntryDefinition
 import com.keystone.featureloginentryapi.LoginScreenKey
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.modules.SerializersModule
 import kotlinx.serialization.modules.polymorphic
 import kotlinx.serialization.modules.subclass
+import org.koin.compose.getKoin
 
 @Composable
 @Preview
-fun App(loginFeatureEntryDefinition: LoginFeatureEntryDefinition) {
+fun App() {
     MaterialTheme {
         val backStack = rememberNavBackStack(
             configuration = SavedStateConfiguration {
@@ -45,20 +48,20 @@ fun App(loginFeatureEntryDefinition: LoginFeatureEntryDefinition) {
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
                 when (backStack.last()) {
-                    is SplashScreenKey -> Button(onClick = {
+                    is SplashScreenKey -> DSButton(onClick = {
                         backStack.add(LoginScreenKey)
                     }) {
-                        Text("Splash Screen - Click me!")
+                        DSText("Splash Screen - Click me!")
                     }
 
-                    is LoginScreenKey -> loginFeatureEntryDefinition.LoginScreen(onLoginClick = {
+                    is LoginScreenKey -> getKoin().get<LoginFeatureEntryDefinition>().LoginScreen(onLoginClick = {
                         backStack.add(DashboardScreenKey)
                     })
 
-                    is DashboardScreenKey -> Button(onClick = {
+                    is DashboardScreenKey -> DSButton(onClick = {
                         backStack.add(SplashScreenKey)
                     }) {
-                        Text("Dashboard Screen - Click me!")
+                        DSText("Dashboard Screen - Click me!")
                     }
                 }
             }

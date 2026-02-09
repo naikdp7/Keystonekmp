@@ -19,6 +19,7 @@ material3 = "1.10.0-alpha05"
 multiplatform-nav3 = "1.0.0-alpha06"
 serialization ="2.3.10"
 jetbrainsKotlinJvm = "2.3.10"
+koin = "4.0.0"
 
 
 [libraries]
@@ -46,6 +47,12 @@ materialIconsExtended = { module = "org.jetbrains.compose.material:material-icon
 
 navigation3-ui = { module = "org.jetbrains.androidx.navigation3:navigation3-ui", version.ref = "multiplatform-nav3" }
 navigation3-runtime = { module = "androidx.navigation3:navigation3-runtime", version.ref = "multiplatform-nav3" }
+
+koin-android = { module = "io.insert-koin:koin-android", version.ref = "koin" }
+koin-core = { module = "io.insert-koin:koin-core", version.ref = "koin" }
+koin-compose = { module = "io.insert-koin:koin-compose", version.ref = "koin" }
+koin-compose-viewmodel = { module = "io.insert-koin:koin-compose-viewmodel", version.ref = "koin" }
+koin-androidx-compose = { module = "io.insert-koin:koin-androidx-compose", version.ref = "koin" }
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }
