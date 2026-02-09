@@ -29,3 +29,7 @@ dependencyResolutionManagement {
 }
 
 include(":composeApp")
+include(":featureLoginEntryApi")
+project(":featureLoginEntryApi").projectDir = file("featureLogin/featureLoginEntryApi")
+include(":featureLoginImpl")
+project(":featureLoginImpl").projectDir = file("featureLogin/featureLoginImpl")

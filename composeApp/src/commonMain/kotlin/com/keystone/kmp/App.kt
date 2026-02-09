@@ -1,49 +1,74 @@
 package com.keystone.kmp
 
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.safeContentPadding
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.runtime.*
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import org.jetbrains.compose.resources.painterResource
-
-import keystonekmp.composeapp.generated.resources.Res
-import keystonekmp.composeapp.generated.resources.compose_multiplatform
+import androidx.navigation3.runtime.NavKey
+import androidx.navigation3.runtime.rememberNavBackStack
+import androidx.savedstate.serialization.SavedStateConfiguration
+import com.keystone.featureloginentryapi.LoginFeatureEntryDefinition
+import com.keystone.featureloginentryapi.LoginScreenKey
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.modules.SerializersModule
+import kotlinx.serialization.modules.polymorphic
+import kotlinx.serialization.modules.subclass
 
 @Composable
 @Preview
-fun App() {
+fun App(loginFeatureEntryDefinition: LoginFeatureEntryDefinition) {
     MaterialTheme {
-        var showContent by remember { mutableStateOf(false) }
-        Column(
+        val backStack = rememberNavBackStack(
+            configuration = SavedStateConfiguration {
+                serializersModule = SerializersModule {
+                    polymorphic(NavKey::class) {
+                        subclass(SplashScreenKey::class)
+                        subclass(LoginScreenKey::class)
+                        subclass(DashboardScreenKey::class)
+                    }
+                }
+            },
+            SplashScreenKey
+        )
+        Box(
             modifier = Modifier
-                .background(MaterialTheme.colorScheme.primaryContainer)
-                .safeContentPadding()
                 .fillMaxSize(),
-            horizontalAlignment = Alignment.CenterHorizontally,
+            contentAlignment = Alignment.Center
         ) {
-            Button(onClick = { showContent = !showContent }) {
-                Text("Click me!")
-            }
-            AnimatedVisibility(showContent) {
-                val greeting = remember { Greeting().greet() }
-                Column(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                ) {
-                    Image(painterResource(Res.drawable.compose_multiplatform), null)
-                    Text("Compose: $greeting")
+            Column(
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                when (backStack.last()) {
+                    is SplashScreenKey -> Button(onClick = {
+                        backStack.add(LoginScreenKey)
+                    }) {
+                        Text("Splash Screen - Click me!")
+                    }
+
+                    is LoginScreenKey -> loginFeatureEntryDefinition.LoginScreen(onLoginClick = {
+                        backStack.add(DashboardScreenKey)
+                    })
+
+                    is DashboardScreenKey -> Button(onClick = {
+                        backStack.add(SplashScreenKey)
+                    }) {
+                        Text("Dashboard Screen - Click me!")
+                    }
                 }
             }
         }
     }
 }
+
+@Serializable
+data object SplashScreenKey : NavKey
+
+@Serializable
+data object DashboardScreenKey : NavKey
+
