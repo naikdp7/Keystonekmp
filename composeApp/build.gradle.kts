@@ -15,7 +15,7 @@ kotlin {
             jvmTarget.set(JvmTarget.JVM_11)
         }
     }
-    
+
     listOf(
         iosArm64(),
         iosSimulatorArm64()
@@ -25,12 +25,14 @@ kotlin {
             isStatic = true
         }
     }
-    
+
     sourceSets {
         androidMain.dependencies {
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.androidx.activity.compose)
             implementation(project(":featureLoginImpl"))
+            implementation(project(":loggerImpl"))
+            implementation(project(":analyticsImpl"))
         }
         commonMain.dependencies {
             implementation(libs.compose.runtime)
@@ -52,6 +54,8 @@ kotlin {
         }
         iosMain.dependencies {
             implementation(project(":featureLoginImpl"))
+            implementation(project(":loggerImpl"))
+            implementation(project(":analyticsImpl"))
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)

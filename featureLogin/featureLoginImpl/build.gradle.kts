@@ -70,6 +70,8 @@ kotlin {
                 implementation(libs.compose.components.resources)
                 implementation(libs.compose.uiToolingPreview)
                 implementation(project(":designSystem"))
+                implementation(project(":loggerDefination"))
+                implementation(project(":analyticsDefination"))
 
                 implementation(libs.koin.compose)
                 implementation(libs.koin.compose.viewmodel)

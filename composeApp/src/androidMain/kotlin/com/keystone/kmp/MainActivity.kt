@@ -6,7 +6,9 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
+import com.keystone.analytics.di.analyticsModule
 import com.keystone.featureloginimpl.di.loginFeatureModule
+import com.keystone.logger.di.loggerModule
 import org.koin.core.context.startKoin
 
 class MainActivity : ComponentActivity() {
@@ -16,7 +18,9 @@ class MainActivity : ComponentActivity() {
         startKoin {
             modules(
                 listOf(
-                    loginFeatureModule
+                    loginFeatureModule,
+                    loggerModule,
+                    analyticsModule,
                 )
             )
         }
