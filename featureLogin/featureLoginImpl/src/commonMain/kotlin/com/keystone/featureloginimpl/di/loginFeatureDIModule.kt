@@ -13,6 +13,6 @@ val loginFeatureModule = module {
 
     //Entry ViewModel
     factory<LoginEntryViewModel> {
-        LoginEntryViewModel(get(),get())
+        LoginEntryViewModel(get(), get())
     }
 }

@@ -3,7 +3,7 @@ plugins {
     alias(libs.plugins.androidKotlinMultiplatformLibrary)
     alias(libs.plugins.androidLint)
     alias(libs.plugins.composeCompiler)
-
+    alias(libs.plugins.serialization)
 }
 
 kotlin {
@@ -72,9 +72,11 @@ kotlin {
                 implementation(project(":designSystem"))
                 implementation(project(":loggerDefination"))
                 implementation(project(":analyticsDefination"))
+                implementation(project(":networkDefination"))
 
                 implementation(libs.koin.compose)
                 implementation(libs.koin.compose.viewmodel)
+                implementation(libs.kotlinx.serialization.json)
                 // Add KMP dependencies here
             }
         }

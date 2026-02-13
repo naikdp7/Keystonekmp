@@ -9,6 +9,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import com.keystone.analytics.di.analyticsModule
 import com.keystone.featureloginimpl.di.loginFeatureModule
 import com.keystone.logger.di.loggerModule
+import com.keystone.network.di.networkModule
 import org.koin.core.context.startKoin
 
 class MainActivity : ComponentActivity() {
@@ -21,6 +22,7 @@ class MainActivity : ComponentActivity() {
                     loginFeatureModule,
                     loggerModule,
                     analyticsModule,
+                    networkModule,
                 )
             )
         }

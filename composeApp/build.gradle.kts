@@ -33,6 +33,7 @@ kotlin {
             implementation(project(":featureLoginImpl"))
             implementation(project(":loggerImpl"))
             implementation(project(":analyticsImpl"))
+            implementation(project(":networkImpl"))
         }
         commonMain.dependencies {
             implementation(libs.compose.runtime)
@@ -56,6 +57,7 @@ kotlin {
             implementation(project(":featureLoginImpl"))
             implementation(project(":loggerImpl"))
             implementation(project(":analyticsImpl"))
+            implementation(project(":networkImpl"))
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
